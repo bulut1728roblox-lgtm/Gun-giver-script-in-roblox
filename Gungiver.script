@@ -1,0 +1,23 @@
+-- Universal Tool/Silah Giver Script (Delta & Roblox Uyumlu)
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local backpack = player:WaitForChild("Backpack")
+
+local function giveTools(folder)
+    if folder then
+        for _, obj in pairs(folder:GetChildren()) do
+            if obj:IsA("Tool") then
+                local clone = obj:Clone()
+                clone.Parent = backpack
+                print("Silah verildi: " .. obj.Name)  -- Konsola yazar
+            end
+        end
+    end
+end
+
+-- Ana klasörlerden tool'ları kopyala
+giveTools(game:GetService("ReplicatedStorage"))
+giveTools(game:GetService("ServerStorage"))
+giveTools(game:GetService("Lighting"))
+
+print("Tüm mevcut silahlar Backpack'ine eklendi!")
